@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Features from '../components/Features.astro';
+import Grids from '../components/Grids.astro';
+import Hints from '../components/Hints.astro';
+import Review from '../components/Review.astro';
+import Themes from '../components/Themes.astro';
+import Install from '../components/Install.astro';
+import Faq from '../components/Faq.astro';
+import Download from '../components/Download.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="Composer — composition grids and shot hints for 3ds Max"
+  description="A free, open-source panel for Autodesk 3ds Max: composition grids over the camera viewport, hints for the camera and the decor worked out from the scene, a check of the frame edges, and an optional AI review of the finished render."
+>
+  <Nav />
+  <main>
+    <Hero />
+    <Features />
+    <Grids />
+    <Hints />
+    <Review />
+    <Themes />
+    <Install />
+    <Faq />
+    <Download />
+  </main>
+  <Footer />
+</Layout>

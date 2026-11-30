@@ -1,0 +1,80 @@
+---
+import Shot from './Shot.astro';
+import viewport from '../assets/shots/viewport.jpg';
+
+const blocks = [
+  {
+    title: 'Camera',
+    lead: 'For the camera the viewport looks through.',
+    items: [
+      ['Horizon', 'A camera that is rolled is said so, with the angle and the side. Level puts it straight.'],
+      ['Verticals', 'A camera that looks up or down makes verticals converge. Correct switches on the automatic vertical tilt of a Corona Camera or a Physical Camera; Level camera brings it to the horizontal.'],
+      ['Lens and height', 'The focal length, with a warning for a very wide lens, and how high the camera stands.'],
+    ],
+  },
+  {
+    title: 'Selected objects',
+    lead: 'For up to four objects, against the grids that are on.',
+    items: [
+      ['Distance to the grid', 'How far the object is from the nearest line and the nearest power point, in the display units of the scene: so many centimetres left, so many closer.'],
+      ['To line, To point', 'To line slides the object sideways, To point moves it along the floor. Its height never changes.'],
+      ['Marks on the viewport', 'A ring where the object sits and a line to where it belongs.'],
+    ],
+  },
+  {
+    title: 'Whole frame',
+    lead: 'On the Check button, because it walks the whole scene.',
+    items: [
+      ['Edges', 'Objects the edges of the frame cut, with the share left outside, objects that barely show and objects that touch an edge.'],
+      ['Balance', 'How the objects in view weigh left against right.'],
+      ['Select', 'A button next to each find selects that object, and the hints for it follow.'],
+    ],
+  },
+];
+---
+
+<section id="hints" class="border-t border-line dark:border-line-dark">
+  <div class="mx-auto max-w-6xl px-6 py-24">
+    <div class="max-w-2xl">
+      <p class="text-sm font-semibold tracking-wide text-accent-deep uppercase dark:text-accent">Hints</p>
+      <h2 class="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">The scene, read against the grid</h2>
+      <p class="mt-4 text-lg text-ink-muted text-pretty dark:text-ink-muted-dark">
+        A grid shows where things should be. The hints say where they are, by how much they miss, and
+        offer a button that closes the gap. All of it is worked out from the scene, without a network.
+      </p>
+    </div>
+
+    <div class="mt-14 grid items-start gap-6 lg:grid-cols-3">
+      {blocks.map((block) => (
+        <div class="rounded-2xl bg-card p-7 ring-1 ring-line dark:bg-card-dark dark:ring-line-dark">
+          <h3 class="text-xl font-semibold tracking-tight">{block.title}</h3>
+          <p class="mt-1.5 text-[15px] text-ink-muted dark:text-ink-muted-dark">{block.lead}</p>
+          <dl class="mt-6 space-y-5">
+            {block.items.map(([label, text]) => (
+              <div>
+                <dt class="font-medium">{label}</dt>
+                <dd class="mt-1 text-[15px] leading-relaxed text-ink-muted dark:text-ink-muted-dark">{text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-16 grid items-center gap-10 rounded-3xl bg-card p-8 ring-1 ring-line lg:grid-cols-[auto_1fr] dark:bg-card-dark dark:ring-line-dark">
+      <Shot src={viewport} alt="Rule of thirds over an interior, a mark from a plant to the nearest line and three numbered pins of a review" width={520} />
+      <div>
+        <h3 class="text-xl font-semibold tracking-tight">What you see on the viewport</h3>
+        <p class="mt-3 max-w-xl leading-relaxed text-ink-muted text-pretty dark:text-ink-muted-dark">
+          The grid, a ring on the selected object with lines to the nearest line and power point, and the
+          numbered pins of a review. Positions are taken from the viewport's own projection, so they hold
+          with tilt and shift on the camera.
+        </p>
+        <p class="mt-3 max-w-xl leading-relaxed text-ink-muted text-pretty dark:text-ink-muted-dark">
+          Hints for objects and the frame check need the camera view to be the active viewport. The frame
+          check works on the bounding boxes of the objects, which are larger than the things in them.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

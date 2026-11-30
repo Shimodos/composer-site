@@ -1,0 +1,45 @@
+---
+import Icon from './Icon.astro';
+
+const features = [
+  { icon: 'frame', title: 'Nine grids', text: 'Rule of thirds, golden ratio, diagonals, golden triangle, golden spiral, dynamic symmetry, centre cross, your own divisions and a crop. Several can be on at once, each in its own colour.' },
+  { icon: 'crop', title: 'A crop you can shrink', text: 'Pick another format and pull its size down to see how the shot could be cut in. What the crop loses is shaded.' },
+  { icon: 'camera', title: 'Camera hints', text: 'Tilted horizon, converging verticals, lens and height of the camera in the viewport, with buttons that level it or switch on the automatic vertical tilt.' },
+  { icon: 'move', title: 'Decor on the lines', text: 'Select an object and see how far it is from the nearest line and power point, in the units of the scene. One button slides it there along the floor.' },
+  { icon: 'scan', title: 'The whole frame', text: 'One button looks through the scene for objects the edges of the frame cut, barely show or touch, and at how the frame weighs left against right.' },
+  { icon: 'sparkles', title: 'AI review of the render', text: 'Optional. With your own API key the finished picture gets a score, what works, what to change and a crop to try.' },
+  { icon: 'pin', title: 'Pins where it matters', text: 'The issues of a review appear as numbered pins over the viewport, in the places of the picture they are about.' },
+  { icon: 'undo', title: 'One undo per change', text: 'Levelling the camera or moving an object is a single undo step. Grids and hints change nothing in the scene.' },
+  { icon: 'wifiOff', title: 'Works offline', text: 'Grids, hints and the frame check need no network and no key. Only the review talks to a service, and only when you press its button.' },
+  { icon: 'languages', title: 'English, Ukrainian, Russian', text: 'The language of the panel is one click in its title bar. The language of a review is chosen separately.' },
+  { icon: 'palette', title: 'Dark and light', text: 'The panel follows the colour scheme of 3ds Max; the button in its title bar switches the palette by hand.' },
+  { icon: 'minimize', title: 'Rolls up when not needed', text: 'Collapse the panel into its title bar and it parks at the bottom edge of the 3ds Max window.' },
+] as const;
+---
+
+<section id="features" class="border-t border-line dark:border-line-dark">
+  <div class="mx-auto max-w-6xl px-6 py-24">
+    <div class="max-w-2xl">
+      <p class="text-sm font-semibold tracking-wide text-accent-deep uppercase dark:text-accent">Features</p>
+      <h2 class="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">Composition, checked where the shot is set up</h2>
+      <p class="mt-4 text-lg text-ink-muted text-pretty dark:text-ink-muted-dark">
+        A crooked horizon or a vase cut by the edge is cheap to fix on the viewport and expensive to find
+        after hours of rendering. This panel brings the checks to the viewport.
+      </p>
+    </div>
+
+    <ul class="mt-14 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+      {features.map((f) => (
+        <li class="flex gap-4">
+          <span class="mt-0.5 grid size-10 shrink-0 place-items-center rounded-xl bg-card text-ink ring-1 ring-line dark:bg-card-dark dark:text-ink-dark dark:ring-line-dark">
+            <Icon name={f.icon} size={20} />
+          </span>
+          <div>
+            <h3 class="font-semibold tracking-tight">{f.title}</h3>
+            <p class="mt-1.5 text-[15px] leading-relaxed text-ink-muted dark:text-ink-muted-dark">{f.text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

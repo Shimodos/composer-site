@@ -1,0 +1,48 @@
+---
+import Shot from './Shot.astro';
+import dark from '../assets/shots/panel-dark.png';
+import light from '../assets/shots/panel-light.png';
+import uk from '../assets/shots/panel-uk.png';
+import ru from '../assets/shots/panel-ru.png';
+
+const shots = [
+  { src: dark, title: 'Dark', text: 'The default 3ds Max look.', alt: 'Composer in the dark theme with camera hints, an object hint, a frame check and a review' },
+  { src: light, title: 'Light', text: 'With the light colour scheme of 3ds Max the panel opens light.', alt: 'The same panel in the light theme' },
+  { src: uk, title: 'Українська', text: 'Every text of the panel, hints included.', alt: 'The panel in Ukrainian' },
+  { src: ru, title: 'Русский', text: 'Switched in the title bar, kept between sessions.', alt: 'The panel in Russian' },
+];
+---
+
+<section id="themes" class="border-t border-line dark:border-line-dark">
+  <div class="mx-auto max-w-6xl px-6 py-24">
+    <div class="max-w-2xl">
+      <p class="text-sm font-semibold tracking-wide text-accent-deep uppercase dark:text-accent">Themes and languages</p>
+      <h2 class="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">Looks like it belongs in 3ds Max</h2>
+      <p class="mt-4 text-lg text-ink-muted text-pretty dark:text-ink-muted-dark">
+        The panel reads the interface colours of 3ds Max and picks its dark or light palette to match; the
+        button in its title bar switches between the two. Next to it is the language: English, Ukrainian
+        or Russian.
+      </p>
+    </div>
+
+    <div class="mt-14 grid items-start gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+      {shots.map((s) => (
+        <figure>
+          <div class="flex justify-center rounded-2xl bg-card px-4 py-6 ring-1 ring-line dark:bg-card-dark dark:ring-line-dark">
+            <Shot src={s.src} alt={s.alt} width={230} />
+          </div>
+          <figcaption class="mt-5">
+            <span class="font-semibold tracking-tight">{s.title}</span>
+            <span class="text-ink-muted dark:text-ink-muted-dark"> · {s.text}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <p class="mt-10 max-w-3xl text-sm text-ink-muted dark:text-ink-muted-dark">
+      The screenshots are painted by the panel inside 3ds Max on a stand-in scene of boxes placed like the
+      furniture of the author's render. The review in them is a sample written by hand, not the answer of
+      a model.
+    </p>
+  </div>
+</section>
