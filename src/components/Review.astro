@@ -5,7 +5,8 @@ import dialog from '../assets/shots/key-dialog.png';
 const steps = [
   'Click “API key…” and paste your key. The service is recognised by the key and can be picked by hand.',
   'Choose the rendered picture: JPG, PNG, TIF, BMP or TGA. The render output of the scene is offered when that file exists.',
-  'Pick the language of the review and press Review. The answer comes as a score, what works, what to change and a crop to try.',
+  'Choose what the review is about: the picture as a whole, or only its composition, decor, lighting, materials or realism. Add your own wishes, and drag out a part of the picture if only that part matters.',
+  'Press Review. The answer comes as a score, what works, what to change and a crop to try; a click on an issue shows its pin on the viewport, and Save keeps the review as a file.',
 ];
 
 const services = [
@@ -17,10 +18,10 @@ const services = [
 ];
 
 const facts = [
-  ['It is billed to your key.', 'The service charges per review. A review already made is kept on your computer and shown again without a new request, for as long as the picture, the language, the service and the model are the same.'],
-  ['What is sent.', 'A copy of the picture scaled down to 2048 pixels on the long side, the camera hints of the panel and the names of the grids that are on. Nothing else of the scene leaves the computer.'],
+  ['It is billed to your key.', 'The service charges per review. A review already made is kept on your computer and shown again without a new request, for as long as the picture, the language, the service, the model and what you asked for are the same.'],
+  ['What is sent.', 'A copy of the picture scaled down to 2048 pixels on the long side (and a close-up of the part you chose), your wishes, the camera hints of the panel and the names of the grids that are on. Nothing else of the scene leaves the computer.'],
   ['Where the key lives.', 'In the settings of your computer. It is sent only to the service it belongs to.'],
-  ['What has been checked.', 'The requests follow each service’s own documentation as it was on 30 November 2026. The reviews have been run against stand-ins for the services, not against every live service; if one answers with an error, the status line shows what it said.'],
+  ['What has been checked.', 'The requests follow each service’s own documentation as it was on 30 November 2026. Live reviews have been made with Claude; the other services are checked against stand-ins only. If one answers with an error, the status line shows what it said.'],
 ];
 ---
 
