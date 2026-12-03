@@ -61,6 +61,35 @@ Object positions come from the viewport's own matrix: with tilt or shift on a Co
 The tests run inside 3ds Max, headless.
 ```
 
+### Update: a0.008 and a0.009 (with promo.mp4) — not posted yet
+
+Written 2026-12-03. The clip shows the new panel but not the mirror itself: a screenshot of
+the mirror from a real scene would say more, if there is one without a client's product.
+The mirror of the render was seen working with Corona; V-Ray is untried, so the post names
+Corona only.
+
+```text
+Composer for 3ds Max got two updates (a0.009):
+
+- mirror the viewport or the Corona render to see the shot afresh
+- AI review by topic: composition, decor, lighting, materials, realism
+- review only a part of the picture
+- drag the crop around the frame
+
+Free, open source.
+```
+
+Reply:
+
+```text
+Also new: tell the review what to look at and what to leave alone, click an issue to find its pin on the viewport, and save a review as a file.
+
+Download: https://shimodos.github.io/composer-site/
+Code: https://github.com/Shimodos/Composer
+
+#3dsmax #archviz #coronarenderer
+```
+
 ---
 
 ## LinkedIn
