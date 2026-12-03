@@ -1,12 +1,12 @@
 # Launch posts for Composer
 
-Media for both: `marketing/promo.mp4` (24 s, 1600×866, no sound): the seven slides of the
-site carousel, each painted by the real panel inside 3ds Max. To rebuild it after the
-slides change (run in Git Bash from the repository root):
+Media for both: `marketing/promo.mp4` (1600×866, no sound): the slides of the site
+carousel (eleven since a0.009), each painted by the real panel inside 3ds Max. To rebuild
+it after the slides change (run in Git Bash from the repository root):
 
 ```bash
-for i in 0 1 2 3 4 5 6; do printf "file 'src/assets/demo/dark-0%s.jpg'\nduration 3\n" $i; done > list.txt
-printf "file 'src/assets/demo/dark-06.jpg'\n" >> list.txt
+for i in 00 01 02 03 04 05 06 07 08 09 10; do printf "file 'src/assets/demo/dark-%s.jpg'\nduration 3\n" $i; done > list.txt
+printf "file 'src/assets/demo/dark-10.jpg'\n" >> list.txt
 ffmpeg -y -f concat -safe 0 -i list.txt -vf "scale=1600:-2:flags=lanczos:in_range=full:out_range=tv,fps=30,format=yuv420p" -color_range tv -c:v libx264 -crf 18 -movflags +faststart marketing/promo.mp4
 rm list.txt
 ```
@@ -61,12 +61,16 @@ Object positions come from the viewport's own matrix: with tilt or shift on a Co
 The tests run inside 3ds Max, headless.
 ```
 
-### Update: a0.008 and a0.009 (with promo.mp4) — not posted yet
+### Update: a0.008 and a0.009 (with update-a0009.mp4)
 
-Written 2026-12-03. The clip shows the new panel but not the mirror itself: a screenshot of
-the mirror from a real scene would say more, if there is one without a client's product.
-The mirror of the render was seen working with Corona; V-Ray is untried, so the post names
-Corona only.
+Published 2026-12-03, with the reply under it:
+https://x.com/demchenko_a/status/2128588028561989734
+
+Written 2026-12-03. Media: `marketing/update-a0009.mp4` (21 s, no sound), only the slides
+of what is new: the shot and its mirror, twice; the crop shrunk, then dragged aside; a
+review; a review of one topic and one part of the picture. Built like `promo.mp4`, from
+the slides dark-04, 05, 04, 05, 02, 03, 09, 10 with their own durations. The mirror of the
+render was seen working with Corona; V-Ray is untried, so the post names Corona only.
 
 ```text
 Composer for 3ds Max got two updates (a0.009):
